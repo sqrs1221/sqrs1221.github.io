@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三千弱水杂谈 · sqrs1221</title>
+<meta name="description" content="三千弱水杂谈的个人主页:数学视觉奇观百集交互可视化、数学讲义与习题集。">
+<style>
+:root{--bg:#04050d;--panel:rgba(15,19,38,.66);--line:rgba(255,255,255,.12);
+  --text:#f4f6ff;--muted:#9aa3c7;--c1:#7dd3fc;--c2:#c084fc;--c3:#fbbf24}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:
+  radial-gradient(1200px 640px at 88% -12%,rgba(192,132,252,.24),transparent 62%),
+  radial-gradient(1000px 620px at -12% 112%,rgba(125,211,252,.18),transparent 62%),
+  radial-gradient(760px 420px at 50% 118%,rgba(251,191,36,.09),transparent 65%),
+  var(--bg);background-attachment:fixed;color:var(--text);
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  min-height:100vh;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.55) .7px,transparent .8px),
+                   radial-gradient(rgba(255,255,255,.35) .6px,transparent .7px);
+  background-size:130px 130px,210px 210px;background-position:0 0,60px 90px;
+  mask-image:linear-gradient(180deg,#000 0%,transparent 46%)}
+.wrap{max-width:1180px;margin:0 auto;padding:30px 22px 56px;position:relative}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+  font-size:13px;letter-spacing:.16em;color:var(--muted)}
+.brand{color:var(--text);font-weight:600;display:flex;align-items:center;gap:10px}
+.brand::before{content:"";width:11px;height:11px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#fff,var(--c3) 45%,transparent 72%);
+  box-shadow:0 0 14px var(--c3)}
+.topbar nav a{color:var(--muted);border:1px solid var(--line);border-radius:999px;
+  padding:7px 16px;background:rgba(10,13,28,.5);text-decoration:none}
+.topbar nav a:hover{color:var(--text);border-color:var(--c1)}
+header.hero{padding:64px 0 26px;position:relative}
+.kicker{display:inline-flex;align-items:center;gap:10px;letter-spacing:.44em;
+  font-size:12px;color:var(--c3);text-transform:uppercase}
+.kicker::before{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--c3))}
+h1{font-size:clamp(46px,7.5vw,92px);font-weight:200;letter-spacing:.14em;line-height:1.16;margin:16px 0 12px;
+  background:linear-gradient(94deg,#fff 8%,var(--c1) 52%,var(--c2) 88%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 4px 26px rgba(192,132,252,.34))}
+.sub{font-size:clamp(16px,2.2vw,21px);color:#dfe6ff;letter-spacing:.08em;line-height:1.7;max-width:760px}
+.formula{margin-top:24px;display:inline-block;padding:13px 24px;border-radius:16px;
+  border:1px solid rgba(251,191,36,.38);
+  background:linear-gradient(135deg,rgba(251,191,36,.10),rgba(15,19,38,.72) 55%);
+  font-family:Georgia,serif;font-size:clamp(17px,2.5vw,24px);color:#ffedc4;
+  box-shadow:0 0 42px rgba(251,191,36,.15)}
+h2.sec{margin-top:48px;font-size:15px;letter-spacing:.42em;color:var(--c3);font-weight:600;
+  display:flex;align-items:center;gap:16px}
+h2.sec::after{content:"";flex:1;height:1px;
+  background:linear-gradient(90deg,rgba(125,211,252,.55),transparent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:20px}
+.card{display:block;border:1px solid var(--line);border-radius:20px;padding:26px 26px 22px;
+  background:linear-gradient(160deg,rgba(20,26,52,.85),rgba(10,13,28,.72));
+  color:var(--text);text-decoration:none;position:relative;overflow:hidden;
+  transition:transform .2s,border-color .2s,box-shadow .2s}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;
+  background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3))}
+.card:hover{transform:translateY(-4px);border-color:rgba(125,211,252,.6);
+  box-shadow:0 22px 48px rgba(0,0,0,.5),0 0 32px rgba(192,132,252,.25)}
+.card .tag{font-size:12px;letter-spacing:.34em;color:var(--c3)}
+.card .ti{font-size:25px;margin:11px 0 9px;letter-spacing:.05em;font-weight:500}
+.card .ds{font-size:14px;color:var(--muted);line-height:1.8}
+.card .go{margin-top:16px;font-size:13px;letter-spacing:.14em;color:var(--c1)}
+footer{margin-top:52px;font-size:12.5px;color:var(--muted);letter-spacing:.1em;line-height:1.95;
+  border-top:1px solid rgba(255,255,255,.08);padding-top:22px}
+footer a{color:var(--c1);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <span class="brand">三千弱水杂谈</span>
+    <nav><a href="https://github.com/sqrs1221">GitHub · sqrs1221</a></nav>
+  </div>
+  <header class="hero">
+    <div class="kicker">Mathematical Wonders · sqrs1221.github.io</div>
+    <h1>三千弱水杂谈</h1>
+    <div class="sub">数学之美，值得被看见。这里收藏我的数学可视化、讲义与习题——
+      从四维超立方体到黑洞时空，从分形宇宙到赋值域。</div>
+    <div class="formula">e<sup>iπ</sup> + 1 = 0</div>
+  </header>
+
+  <h2 class="sec">作品 · WORKS</h2>
+  <div class="grid">
+    <a class="card" href="/math/">
+      <div class="tag">交互可视化 · 100 集</div>
+      <div class="ti">数学视觉奇观</div>
+      <div class="ds">一百集、一百种数学之美：高维空间、分形、混沌、拓扑、复变、
+        微积分、曲面、几何、数学物理与无限。每一集都是可交互的真实数学计算。</div>
+      <div class="go">sqrs1221.github.io/math →</div>
+    </a>
+    <a class="card" href="/ens/">
+      <div class="tag">讲义 · LaTeX</div>
+      <div class="ti">巴黎高师数学讲义精编</div>
+      <div class="ds">抽象代数、数理逻辑与模型论、赋值域模型论四卷 ElegantBook 讲义，
+        译编与原创并行推进，源码与 PDF 持续更新。</div>
+      <div class="go">sqrs1221.github.io/ens →</div>
+    </a>
+    <a class="card" href="/box/">
+      <div class="tag">工具站 · RUOSHUI TOOLBOX</div>
+      <div class="ti">弱水百宝箱</div>
+      <div class="ds">万千工具，一站即达：数学科研、开放数学、LaTeX 工作台、文献与通用工具。</div>
+      <div class="go">sqrs1221.github.io/box →</div>
+    </a>
+    <a class="card" href="/book/">
+      <div class="tag">书房 · 阅读</div>
+      <div class="ti">三千弱水书房</div>
+      <div class="ds">公开书目、资料链接与阅读札记。</div>
+      <div class="go">sqrs1221.github.io/book →</div>
+    </a>
+    <a class="card" href="https://github.com/sqrs1221/ruoshui-math-visualization">
+      <div class="tag">工程 · 源码</div>
+      <div class="ti">百集短片工程</div>
+      <div class="ds">《数学视觉奇观》4K60 短片工程的制作仓库：总纲、场景源码、
+        工具链与质检记录。</div>
+      <div class="go">查看仓库 →</div>
+    </a>
+  </div>
+
+  <footer>
+    © 三千弱水杂谈 · <a href="https://github.com/sqrs1221">github.com/sqrs1221</a><br>
+    本站由 GitHub Pages 托管；新内容将以子路径形式持续添加。
+  </footer>
+</div>
+</body>
+</html>
